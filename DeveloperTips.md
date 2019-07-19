@@ -16,9 +16,9 @@ and create file qdigidoc/client/TSL.qrc with content
 
 
 Comment out lines  
-https://github.com/open-eid/qt-common/blob/master/CMakeLists.txt#L53-L58  
+https://github.com/open-eid/qt-common/blob/master/CMakeLists.txt#L48-L53  
 Replace line  
-https://github.com/open-eid/qt-common/blob/master/CMakeLists.txt#L59   
+https://github.com/open-eid/qt-common/blob/master/CMakeLists.txt#L54   
 `qt5_add_resources( SOURCES ${CMAKE_CURRENT_BINARY_DIR}/config.qrc )`   
 with   
 `qt5_add_resources( SOURCES config.qrc )`   
