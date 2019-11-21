@@ -1,25 +1,25 @@
 ```
-version: 4.2.0.{build}
+version: 4.2.4.{build}
+image: Visual Studio 2017
 platform:
 - x86
 - x64
 clone_folder: C:\projects\qdigidoc4
 environment:
-  BUILD_NUMBER: '%APPVEYOR_BUILD_NUMBER'
+  BUILD_NUMBER: '%APPVEYOR_BUILD_NUMBER%'
+  PATH: '%PATH%;C:\Qt\Tools\QtCreator\bin'
+  SDK: C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat
+  LIBDIGIDOCPP_BUILD: 0
+  QTSDK: C:\Qt\5.12\msvc2017
 install:
 - ps: >-
     git submodule -q update --init --recursive
-
 
     $apiUrl = 'https://ci.appveyor.com/api'
 
     $project = Invoke-RestMethod -Method Get -Uri "$apiUrl/projects/open-eid/libdigidocpp/branch/master"
 
-    if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
-       $jobId = $project.build.jobs[0].jobId
-    } else {
-       $jobId = $project.build.jobs[1].jobId
-    }
+    $jobId = $project.build.jobs[$env:LIBDIGIDOCPP_BUILD].jobId
 
     $artifacts = Invoke-RestMethod -Method Get -Uri "$apiUrl/buildjobs/$jobId/artifacts"
 
@@ -28,32 +28,25 @@ install:
     & msiexec /qn /a libdigidocpp.msi "TARGETDIR=$($pwd.Path)\libs"
 build_script:
 - ps: >-
-    if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
-      $sdk="$env:VS140COMNTOOLS\..\..\VC\vcvarsall.bat"
-      $qtsdk="C:\Qt\5.9\msvc2015"
-    } Else {
-      $sdk="$env:VS120COMNTOOLS\..\..\VC\vcvarsall.bat"
-      $qtsdk="C:\Qt\5.8\msvc2013"
-    }
-
-
     If ($env:Platform -Match "x86") {
-      & $sdk x86 "&&" cmake "-GNMake Makefiles" -Wno-dev `
+      & $env:SDK $env:Platform "&&" cmake "-GNMake Makefiles JOM" `
         "-DCMAKE_BUILD_TYPE=Release" `
-        "-DOPENSSL_ROOT_DIR=C:\OpenSSL-Win32" `
-        "-DQt5_DIR=$qtsdk\lib\cmake\Qt5" `
+        "-DOPENSSL_ROOT_DIR=C:\OpenSSL-v111-Win32" `
+        "-DQt5_DIR=$env:QTSDK\lib\cmake\Qt5" `
         "-DLIBDIGIDOCPP_LIBRARY=libs\libdigidocpp\x86\digidocpp.lib" `
-        "-DLIBDIGIDOCPP_INCLUDE_DIR=libs\libdigidocpp\include" "&&" nmake /nologo msi
+        "-DLIBDIGIDOCPP_INCLUDE_DIR=libs\libdigidocpp\include" . "&&" jom /nologo msi appx
     } Else {
-      $env:Path = $env:Path + ";C:\OpenSSL-Win64\bin"
-      & $sdk amd64 "&&" cmake "-GNMake Makefiles" -Wno-dev `
+      $env:Path = $env:Path + ";C:\OpenSSL-v111-Win64\bin"
+      & $env:SDK $env:Platform "&&" cmake "-GNMake Makefiles JOM" `
         "-DCMAKE_BUILD_TYPE=Release" `
-        "-DOPENSSL_ROOT_DIR=C:\OpenSSL-Win64" `
-        "-DQt5_DIR=$($qtsdk)_64\lib\cmake\Qt5" `
+        "-DOPENSSL_ROOT_DIR=C:\OpenSSL-v111-Win64" `
+        "-DQt5_DIR=$($env:QTSDK)_64\lib\cmake\Qt5" `
         "-DLIBDIGIDOCPP_LIBRARY=libs\libdigidocpp\x64\digidocpp.lib" `
-        "-DLIBDIGIDOCPP_INCLUDE_DIR=libs\libdigidocpp\include" "&&" nmake /nologo msi
+        "-DLIBDIGIDOCPP_INCLUDE_DIR=libs\libdigidocpp\include" . "&&" jom /nologo msi appx
     }
 artifacts:
 - path: DigiDoc4*.msi
   name: MSI
+- path: DigiDoc4*.appx
+  name: APPX
 ```
