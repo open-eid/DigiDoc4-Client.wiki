@@ -9,7 +9,7 @@ with
 `qt5_add_resources( SOURCES images/images.qrc fonts/fonts.qrc ${CMAKE_CURRENT_BINARY_DIR}/tr.qrc TSL.qrc )`
 
 Download latest TSL files to qdigidoc/client   
-https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml -> tl-mp.xml   
+https://ec.europa.eu/tools/lotl/eu-lotl.xml -> eu-lotl.xml   
 https://sr.riik.ee/tsl/estonian-tsl.xml -> EE.xml   
 and create file qdigidoc/client/TSL.qrc with content   
 `<RCC><qresource prefix="TSL"><file>tl-mp.xml</file><file>EE.xml</file></qresource></RCC>`
