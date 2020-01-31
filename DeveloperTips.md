@@ -42,47 +42,44 @@ Detailed description of fallback paths and rules
 - http://doc.qt.io/qt-5/qsettings.html#platform-specific-notes
 - http://doc.qt.io/qt-5/qsettings.html#fallback-mechanism
 
-### General
-- Language - Application language
-- lastPath - File selection dialog path
-- AskSaveAs - Show target file selection dialog
-- DefaultDir - Target file default directory
-- LastCheck - Version check
-- LastCheckWarning - Version check
 
-### Client
-- type - Default signature container format
-- ClientIntro - Show intro
-- TSLOnlineDigest - Enable online TSL digest verification
-- AccessCertUsage2015XX - Access cert usage counter
-- PKCS12Disable - PKCS12 usage option
-- SignMethod - Default signing method ID-card/MID
-- MobileCode - MID settings
-- MobileNumber - MID settings
-- proxyConfig - 0: Disabled, 1: Auto, 2: Manual
-- ProxyHost - Network settings
-- ProxyPass - Network settings
-- ProxyPort - Network settings
-- ProxyUser - Network settings
-- City - Signature properties
-- Country - Signature properties
-- State - Signature properties
-- Zip - Signature properties
-- Role - Signature properties
-- Resolution - Signature properties
-- Overwrite - Remember last signature properties
+| Parameter  | Description |
+| ------------- | ------------- |
+| showIntro        | Show intro  |
+| TSLOnlineDigest*  | Enable online TSL digest verification |
+| AccessCertUsage2020XX  | Access cert usage counter |
+| PKCS12Disable* | PKCS12 usage option |
+| MobileCode | MID settings |
+| MobileNumber | MID settings |
+| proxyConfig | 0: Disabled, 1: Auto, 2: Manual |
+| ProxyHost* | Network settings |
+| ProxyPass* | Network settings |
+| ProxyPort* | Network settings |
+| ProxyUser* | Network settings |
+| City | Signature properties |
+| Country | Signature properties |
+| State | Signature properties |
+| Zip | Signature properties |
+| Role | Signature properties |
+| language | Application language |
+| lastPath | File selection dialog path |
+| DefaultDir | Target file default directory |
+| LastCheck | Version check |
+| RoleAddressInfo | Toggles info dialog |
+| ShowPrintSummary | Toggles summary dialog |
+| ProxyTunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy |
+| TSA-URL | TSA-URL |
+| MobileSettings | Remember MID |
+| tokenBackend | Windows only: CNG,CAPI,PKCS11 |
+| cdocwithddoc | Use always ddoc container in cdoc documents |
+
+\* Location in windows is %APPDATA%/digidocpp/digidocpp.xml
 
 See also libdigidocpp configuration
 http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
-### Crypto
-- cdocwithddoc - Use always ddoc container in cdoc documents
-
 ### Windows
-- [HKEY_CURRENT_USER\Software\Estonian ID Card\qdigidoc4]
-- [HKEY_CURRENT_USER\Software\Estonian ID Card\OrganizationDefaults\Main]
-- [HKEY_CURRENT_USER\Software\Estonian ID Card\OrganizationDefaults\Client]
-- [HKEY_CURRENT_USER\Software\Estonian ID Card\OrganizationDefaults\Crypto]
+- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4]
 
 ### OSX
 - defaults read ee.ria.qdigidoc4
