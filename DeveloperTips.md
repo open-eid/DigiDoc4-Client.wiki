@@ -87,8 +87,8 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 - ~/Library/Preferences/ee.ria.qdigidoc4.plist
 
 ### Linux
-- ~/.config/Estonian ID Card/qdigidoc4.conf 
-- ~/.config/Estonian ID Card.conf
+- ~/.config/RIA/qdigidoc4.conf 
+- ~/.config/RIA.conf
 
 ## Other paths
 
