@@ -45,33 +45,33 @@ Detailed description of fallback paths and rules
 
 | Parameter  | Description |
 | ------------- | ------------- |
+| language | Application language |
 | showIntro        | Show intro  |
-| TSLOnlineDigest*  | Enable online TSL digest verification |
+| DefaultDir | Target file default directory |
+| lastPath | File selection dialog path |
+| tokenBackend | Windows only: CNG,CAPI,PKCS11 |
+| cdocwithddoc | Use always ddoc container in cdoc documents |
+| LastCheck | Version check |
 | AccessCertUsage2020XX  | Access cert usage counter |
-| PKCS12Disable* | PKCS12 usage option |
+| MobileSettings | Remember MID |
 | MobileCode | MID settings |
 | MobileNumber | MID settings |
-| proxyConfig | 0: Disabled, 1: Auto, 2: Manual |
-| ProxyHost* | Network settings |
-| ProxyPass* | Network settings |
-| ProxyPort* | Network settings |
-| ProxyUser* | Network settings |
+| ShowPrintSummary | Toggles summary dialog |
+| RoleAddressInfo | Toggles info dialog |
 | City | Signature properties |
 | Country | Signature properties |
 | State | Signature properties |
 | Zip | Signature properties |
 | Role | Signature properties |
-| language | Application language |
-| lastPath | File selection dialog path |
-| DefaultDir | Target file default directory |
-| LastCheck | Version check |
-| RoleAddressInfo | Toggles info dialog |
-| ShowPrintSummary | Toggles summary dialog |
-| ProxyTunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy |
 | TSA-URL | TSA-URL |
-| MobileSettings | Remember MID |
-| tokenBackend | Windows only: CNG,CAPI,PKCS11 |
-| cdocwithddoc | Use always ddoc container in cdoc documents |
+| PKCS12Disable* | PKCS12 usage option |
+| TSLOnlineDigest*  | Enable online TSL digest verification |
+| proxyConfig | 0: Disabled, 1: Auto, 2: Manual |
+| ProxyHost* | Network settings |
+| ProxyPass* | Network settings |
+| ProxyPort* | Network settings |
+| ProxyUser* | Network settings |
+| ProxyTunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy |
 
 \* Location in windows is %APPDATA%/digidocpp/digidocpp.xml
 
