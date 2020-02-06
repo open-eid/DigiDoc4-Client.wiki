@@ -87,8 +87,7 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 - Self build package: ~/Library/Preferences/ee.ria.qdigidoc4.plist
 
 ### Linux
-- ~/.config/RIA/qdigidoc4.conf 
-- ~/.config/RIA.conf
+- ~/.config/RIA/qdigidoc4.conf
 
 ## Other paths
 
