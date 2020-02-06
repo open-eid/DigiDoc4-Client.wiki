@@ -73,7 +73,7 @@ Detailed description of fallback paths and rules
 | ProxyUser* | Network settings |
 | ProxyTunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy |
 
-\* Location in windows is %APPDATA%/digidocpp/digidocpp.xml
+\* Location in windows is %APPDATA%/digidocpp/digidocpp.xml and ubuntu ~/.digidocpp/digidocpp.conf
 
 See also libdigidocpp configuration
 http://open-eid.github.io/libdigidocpp/manual.html#parameters
