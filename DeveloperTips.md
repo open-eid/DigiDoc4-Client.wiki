@@ -82,7 +82,7 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 - [HKEY_CURRENT_USER\Software\RIA\qdigidoc4]
 
 ### OSX
-- defaults read ee.ria.qdigidoc4
+- Command to read/modify settings: defaults read ee.ria.qdigidoc4
 - Signed package (AppStore): ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Preferences/ee.ria.qdigidoc4.plist
 - Self build package: ~/Library/Preferences/ee.ria.qdigidoc4.plist
 
