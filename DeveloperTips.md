@@ -56,6 +56,17 @@ Detailed description of fallback paths and rules
 | MobileSettings | Remember MID |
 | MobileCode | MID settings |
 | MobileNumber | MID settings |
+| MID-PROXY-URL | Mobile-ID URL used when RP-UUID is "null" |
+| MID-SK-URL | Mobile-ID URL used when RP-UUID is not "null" |
+| MIDNAME | Mobile-ID RP NAME sent to service |
+| MIDUUID | Mobile-ID RP UUID sent to service |
+| SmartIDSettings | Remember SID |
+| SmartID | Smart-ID personal code |
+| SmartIDCountry | Smart-ID country |
+| SID-PROXY-URL | Smart-ID URL used when RP-UUID is "null" |
+| SID-SK-URL | Smart-ID URL used when RP-UUID is not "null" |
+| SIDNAME | Smart-ID RP NAME sent to service |
+| SIDUUID | Smart-ID RP UUID sent to service |
 | ShowPrintSummary | Toggles summary dialog |
 | RoleAddressInfo | Toggles info dialog |
 | City | Signature properties |
