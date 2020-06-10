@@ -34,7 +34,7 @@ Download latest Config files to qdigidoc/common
 `qdigidoc4` needs `opensc-pkcs11.so` library. If you have it installed in not an usual location then provide `LD_LIBRARY_PATH` prefix. For example: `LD_LIBRARY_PATH=/path/to/opensc-pkcs11.so qdigidocclient`.
 
 ## Logging
-Create qdigidoc4.log file in temp folder (WIN %TEMP%, OSX $TMPDIR, Linux $TEMP)
+Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR, Linux $TEMP)
 and start application
 
 ## Configuration parameters
@@ -92,7 +92,7 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 ### Windows
 - [HKEY_CURRENT_USER\Software\RIA\qdigidoc4]
 
-### OSX
+### macOS
 - Command to read/modify settings: defaults read ee.ria.qdigidoc4
 - Signed package (AppStore): ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Preferences/ee.ria.qdigidoc4.plist
 - Self build package: ~/Library/Preferences/ee.ria.qdigidoc4.plist
@@ -102,6 +102,6 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
 ## Other paths
 
-### OSX
+### macOS
 TSL cache, crypto certificate history 
 - ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Application Support/RIA/qdigidoc4/
