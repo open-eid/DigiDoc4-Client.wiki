@@ -12,7 +12,7 @@ Download latest TSL files to qdigidoc/client
 https://ec.europa.eu/tools/lotl/eu-lotl.xml -> eu-lotl.xml   
 https://sr.riik.ee/tsl/estonian-tsl.xml -> EE.xml   
 and create file qdigidoc/client/TSL.qrc with content   
-`<RCC><qresource prefix="TSL"><file>tl-mp.xml</file><file>EE.xml</file></qresource></RCC>`
+`<RCC><qresource prefix="TSL"><file>eu-lotl.xml</file><file>EE.xml</file></qresource></RCC>`
 
 
 Comment out lines  
