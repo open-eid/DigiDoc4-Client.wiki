@@ -34,7 +34,7 @@ Download latest Config files to qdigidoc/common
 `qdigidoc4` needs `opensc-pkcs11.so` library. If you have it installed in not an usual location then provide `LD_LIBRARY_PATH` prefix. For example: `LD_LIBRARY_PATH=/path/to/opensc-pkcs11.so qdigidocclient`.
 
 ## Logging
-Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR, Linux $TEMP)
+Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR (or $TMPDIR/ee.ria.qdigidoc4), Linux $TEMP)
 and start application
 
 ## Configuration parameters
@@ -74,7 +74,8 @@ Detailed description of fallback paths and rules
 | State | Signature properties |
 | Zip | Signature properties |
 | Role | Signature properties |
-| TSA-URL | TSA-URL |
+| SIVA-URL | Digital Signature Validation Service URL |
+| TSA-URL | Time-Stamping Authority URL |
 | PKCS12Disable* | PKCS12 usage option |
 | TSLOnlineDigest*  | Enable online TSL digest verification |
 | proxyConfig | 0: Disabled, 1: Auto, 2: Manual |
