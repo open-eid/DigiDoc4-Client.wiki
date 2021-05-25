@@ -91,7 +91,8 @@ See also libdigidocpp configuration
 http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
 ### Windows
-- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4]
+- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4] - If host machine is 32 bit or host machine is 64 and DigiDoc4 binary is 64 bit
+- [HKEY_CURRENT_USER\SOFTWARE\WOW6432Node\RIA\qdigidoc4] - If host machine is 64 and DigiDoc4 binary is 32 bit
 
 ### macOS
 - Command to read/modify settings: defaults read ee.ria.qdigidoc4
