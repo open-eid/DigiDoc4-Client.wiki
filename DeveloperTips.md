@@ -38,7 +38,7 @@ Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR (or $TMPDIR/
 and start application
 
 ## Configuration parameters
-Detailed description of fallback paths and rules
+A detailed description of fallback paths and rules
 - http://doc.qt.io/qt-5/qsettings.html#platform-specific-notes
 - http://doc.qt.io/qt-5/qsettings.html#fallback-mechanism
 
@@ -91,8 +91,11 @@ See also libdigidocpp configuration
 http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
 ### Windows
-- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4] - If host machine is 32 bit or host machine is 64 and DigiDoc4 binary is 64 bit
+- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4] - If the host machine is 32 bit or host machine is 64 and DigiDoc4 binary is 64 bit
 - [HKEY_CURRENT_USER\SOFTWARE\WOW6432Node\RIA\qdigidoc4] - If host machine is 64 and DigiDoc4 binary is 32 bit
+
+- [HKEY_LOCAL_MACHINE\Software\RIA\qdigidoc4] - If the host machine is 32 bit or host machine is 64 and DigiDoc4 binary is 64 bit
+- [HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\RIA\qdigidoc4] - If the host machine is 64 and DigiDoc4 binary is 32 bit
 
 ### macOS
 - Command to read/modify settings: defaults read ee.ria.qdigidoc4
