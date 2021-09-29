@@ -75,6 +75,7 @@ A detailed description of fallback paths and rules
 | Zip | Signature properties |
 | Role | Signature properties |
 | SIVA-URL | Digital Signature Validation Service URL |
+| SIVA-CERT | Digital Signature Validation Service SSL certificate |
 | TSA-URL | Time-Stamping Authority URL |
 | PKCS12Disable* | PKCS12 usage option |
 | TSLOnlineDigest*  | Enable online TSL digest verification |
