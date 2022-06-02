@@ -43,48 +43,50 @@ A detailed description of fallback paths and rules
 - http://doc.qt.io/qt-5/qsettings.html#fallback-mechanism
 
 
-| Parameter  | Description |
-| ------------- | ------------- |
-| language | Application language |
-| showIntro        | Show intro  |
-| DefaultDir | Target file default directory |
-| lastPath | File selection dialog path |
-| tokenBackend | Windows only: CNG,CAPI,PKCS11 |
-| cdocwithddoc | Use always ddoc container in cdoc documents |
-| LastCheck | Version check |
-| AccessCertUsage2020XX  | Access cert usage counter |
-| MobileSettings | Remember MID |
-| MobileCode | MID settings |
-| MobileNumber | MID settings |
-| MID-PROXY-URL | Mobile-ID URL used when RP-UUID is "null" |
-| MID-SK-URL | Mobile-ID URL used when RP-UUID is not "null" |
-| MIDNAME | Mobile-ID RP NAME sent to service |
-| MIDUUID | Mobile-ID RP UUID sent to service |
-| SmartIDSettings | Remember SID |
-| SmartID | Smart-ID personal code |
-| SmartIDCountry | Smart-ID country |
-| SID-PROXY-URL | Smart-ID URL used when RP-UUID is "null" |
-| SID-SK-URL | Smart-ID URL used when RP-UUID is not "null" |
-| SIDNAME | Smart-ID RP NAME sent to service |
-| SIDUUID | Smart-ID RP UUID sent to service |
-| ShowPrintSummary | Toggles summary dialog |
-| RoleAddressInfo | Toggles info dialog |
-| City | Signature properties |
-| Country | Signature properties |
-| State | Signature properties |
-| Zip | Signature properties |
-| Role | Signature properties |
-| SIVA-URL | Digital Signature Validation Service URL |
-| SIVA-CERT | Digital Signature Validation Service SSL certificate |
-| TSA-URL | Time-Stamping Authority URL |
-| PKCS12Disable* | PKCS12 usage option |
-| TSLOnlineDigest*  | Enable online TSL digest verification |
-| proxyConfig | 0: Disabled, 1: Auto, 2: Manual |
-| ProxyHost* | Network settings |
-| ProxyPass* | Network settings |
-| ProxyPort* | Network settings |
-| ProxyUser* | Network settings |
-| ProxyTunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy |
+| Parameter        | Description
+|------------------|------------
+| language         | Application language
+| showIntro        | Show intro
+| DefaultDir       | Target file default directory
+| lastPath         | File selection dialog path
+| tokenBackend     | Windows only: CNG,CAPI,PKCS11
+| cdocwithddoc     | Use always ddoc container in cdoc documents
+| LastCheck        | Version check
+| AccessCertUsage2020XX | Access cert usage counter
+| LDAP-PERSON-URL  | LDAP URL for person certificate search
+| LDAP-CORP-URL    | LDAP URL for corporation certificate search
+| MobileSettings   | Remember MID
+| MobileCode       | MID settings
+| MobileNumber     | MID settings
+| MID-PROXY-URL    | Mobile-ID URL used when RP-UUID is "null"
+| MID-SK-URL       | Mobile-ID URL used when RP-UUID is not "null"
+| MIDNAME          | Mobile-ID RP NAME sent to service
+| MIDUUID          | Mobile-ID RP UUID sent to service
+| SmartIDSettings  | Remember SID
+| SmartID          | Smart-ID personal code
+| SmartIDCountry   | Smart-ID country
+| SID-PROXY-URL    | Smart-ID URL used when RP-UUID is "null"
+| SID-SK-URL       | Smart-ID URL used when RP-UUID is not "null"
+| SIDNAME          | Smart-ID RP NAME sent to service
+| SIDUUID          | Smart-ID RP UUID sent to service
+| ShowPrintSummary | Toggles summary dialog
+| RoleAddressInfo  | Toggles info dialog
+| City             | Signature properties
+| Country          | Signature properties
+| State            | Signature properties
+| Zip              | Signature properties
+| Role             | Signature properties
+| SIVA-URL         | Digital Signature Validation Service URL
+| SIVA-CERT        | Digital Signature Validation Service SSL certificate
+| TSA-URL          | Time-Stamping Authority URL
+| PKCS12Disable*   | PKCS12 usage option
+| TSLOnlineDigest* | Enable online TSL digest verification
+| proxyConfig      | 0: Disabled, 1: Auto, 2: Manual
+| ProxyHost*       | Network settings
+| ProxyPass*       | Network settings
+| ProxyPort*       | Network settings
+| ProxyUser*       | Network settings
+| ProxyTunnelSSL*  | May be used to enable downloading TSL-s in case of HTTPS connections and proxy
 
 \* Location in windows is %APPDATA%/digidocpp/digidocpp.xml and ubuntu is ~/.digidocpp/digidocpp.conf
 
