@@ -35,7 +35,7 @@ Download latest Config files to qdigidoc/common
 
 ## Logging
 Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR (or $TMPDIR/ee.ria.qdigidoc4), Linux $TEMP)
-and start application
+and start application from command line.
 
 ## Configuration parameters
 A detailed description of fallback paths and rules
@@ -45,68 +45,68 @@ A detailed description of fallback paths and rules
 
 | Parameter        | Description
 |------------------|------------
-| language         | Application language
-| showIntro        | Show intro
-| DefaultDir       | Target file default directory
-| lastPath         | File selection dialog path
-| tokenBackend     | Windows only: CNG,CAPI,PKCS11
-| cdocwithddoc     | Use always ddoc container in cdoc documents
-| LastCheck        | Version check
-| AccessCertUsage2020XX | Access cert usage counter
-| LDAP-PERSON-URL  | LDAP URL for person certificate search
-| LDAP-CORP-URL    | LDAP URL for corporation certificate search
-| MobileSettings   | Remember MID
-| MobileCode       | MID settings
-| MobileNumber     | MID settings
-| MID-PROXY-URL    | Mobile-ID URL used when RP-UUID is "null"
-| MID-SK-URL       | Mobile-ID URL used when RP-UUID is not "null"
-| MIDNAME          | Mobile-ID RP NAME sent to service
-| MIDUUID          | Mobile-ID RP UUID sent to service
-| SmartIDSettings  | Remember SID
-| SmartID          | Smart-ID personal code
-| SmartIDCountry   | Smart-ID country
-| SID-PROXY-URL    | Smart-ID URL used when RP-UUID is "null"
-| SID-SK-URL       | Smart-ID URL used when RP-UUID is not "null"
-| SIDNAME          | Smart-ID RP NAME sent to service
-| SIDUUID          | Smart-ID RP UUID sent to service
-| ShowPrintSummary | Toggles summary dialog
-| RoleAddressInfo  | Toggles info dialog
-| City             | Signature properties
-| Country          | Signature properties
-| State            | Signature properties
-| Zip              | Signature properties
-| Role             | Signature properties
-| SIVA-URL         | Digital Signature Validation Service URL
-| SIVA-CERT        | Digital Signature Validation Service SSL certificate
-| TSA-URL          | Time-Stamping Authority URL
-| PKCS12Disable*   | PKCS12 usage option
-| TSLOnlineDigest* | Enable online TSL digest verification
-| proxyConfig      | 0: Disabled, 1: Auto, 2: Manual
-| ProxyHost*       | Network settings
-| ProxyPass*       | Network settings
-| ProxyPort*       | Network settings
-| ProxyUser*       | Network settings
-| ProxyTunnelSSL*  | May be used to enable downloading TSL-s in case of HTTPS connections and proxy
+| language         | Application language.<br> Possible values are: et, en and ru.
+| showIntro        | Show introduction.<br> Possible values are: true and false.
+| DefaultDir       | Directory where the target file will be saved.<br> By default target file will be written to the same directory where the input file is located.
+| lastPath         | Last path used in file selection dialog.
+| tokenBackend     | Windows only: CNG, CAPI, PKCS11.
+| cdocwithddoc     | Use always ddoc container in cdoc documents.
+| LastCheck        | Date when the last checking for a newer version of the central configuration file was successfully made.
+| AccessCertUsage2022XX | Access cert usage counter in base64 format.
+| LDAP-PERSON-URL**| LDAP URL for person certificate search.
+| LDAP-CORP-URL**  | LDAP URL for corporation certificate search.
+| MobileSettings   | Remember mobile-ID settings.<br> Possible values are: true and false.
+| MobileCode       | Personal code used for signing with mobile-ID.
+| MobileNumber     | Phone number used for signing with mobile-ID.
+| MID-PROXY-URL**  | Mobile-ID URL used when Relying Party UUID (RPUUID) is "null".
+| MID-SK-URL**     | Mobile-ID URL used when Relying Party UUID (RPUUID) is not "null".
+| MIDNAME          | Relying Party Name (RPNAME) sent to mobile-ID service.
+| MIDUUID          | Relying Party UUID (RPUUID) sent to mobile-ID service.
+| SmartIDSettings  | Remember Smart-ID settings.<br> Possible values are: true and false.
+| SmartID          | Personal code used for signing with Smart-ID.
+| SmartIDCountry   | Country used for signing with Smart-ID.<br> Possible values are: Estonia, Latvia and Lithuania.
+| SID-PROXY-URL**  | Smart-ID URL used when Relying Party UUID (RPUUID) is "null".
+| SID-SK-URL**     | Smart-ID URL used when Relying Party UUID (RPUUID) is not "null".
+| SIDNAME          | Relying Party Name (RPNAME) sent to Smart-ID service.
+| SIDUUID          | Relying Party UUID (RPUUID) sent to Smart-ID service.
+| ShowPrintSummary | Show print summary option in the DigiDoc4 Client signature view.<br> Possible values are: true and false.
+| RoleAddressInfo  | Ask role and address info on signing.<br> Possible values are: true and false.
+| City             | City where the signature is created.
+| Country          | Country where the signature is created.
+| State            | State or province where the signature is created.
+| Zip              | Zip of the signature creation location.
+| Role             | Signer’s role(s).
+| SIVA-URL**       | Digital Signature Validation Service SiVa URL.
+| SIVA-CERT**      | Digital Signature Validation Service SiVa SSL certificate.
+| TSA-URL**        | Time-Stamping service URL.
+| pkcs12.disable*  | Specifies if the OCSP requests are signed or not. Possible values are:<br> true – OCSP requests are not signed;<br> false – OCSP requests are signed.
+| tsl.onlineDigest*| Enable online TSL digest verification
+| proxyConfig      | Possible values are:<br> 0 - No proxy;<br> 1 - Use system proxy settings;<br> 2 - Manual proxy configuration.
+| proxy.host*      | Specifies the proxy hostname, e.g. proxy.example.net.
+| proxy.port*      | Specifies the proxy port, e.g. 8080.
+| proxy.user*      | Specifies the proxy username.
+| proxy.pass*      | Specifies the proxy password.
+| proxy.tunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy. If enabled, the library tries to download use the proxy tunnel also for the HTTPS session.
 
-\* Location in windows is %APPDATA%/digidocpp/digidocpp.xml and ubuntu is ~/.digidocpp/digidocpp.conf
+\* The parameter can be edited in libdigidocpp configuration file. Default locations for Windows, macOS and Ubuntu can be found here: http://open-eid.github.io/libdigidocpp/manual.html#loading
 
 See also libdigidocpp configuration
 http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
-### Windows
-- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4] - If the host machine is 32 bit or host machine is 64 and DigiDoc4 binary is 64 bit
-- [HKEY_CURRENT_USER\SOFTWARE\WOW6432Node\RIA\qdigidoc4] - If host machine is 64 and DigiDoc4 binary is 32 bit
+** The parameters in central configuration service [id.eesti.ee/config.json](https://id.eesti.ee/config.json) shall be modified in the machine based area.
 
-- [HKEY_LOCAL_MACHINE\Software\RIA\qdigidoc4] - If the host machine is 32 bit or host machine is 64 and DigiDoc4 binary is 64 bit
-- [HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\RIA\qdigidoc4] - If the host machine is 64 and DigiDoc4 binary is 32 bit
+### Windows
+- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4]
+- [HKEY_LOCAL_MACHINE\Software\RIA\qdigidoc4] - use for modifying the ** parameters
 
 ### macOS
 - Command to read/modify settings: defaults read ee.ria.qdigidoc4
-- Signed package (AppStore): ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Preferences/ee.ria.qdigidoc4.plist
-- Self build package: ~/Library/Preferences/ee.ria.qdigidoc4.plist
+- ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Preferences/ee.ria.qdigidoc4.plist – use for signed package (App Store)
+- ~/Library/Preferences/ee.ria.qdigidoc4.plist – use for self build package and modifying the ** parameters
 
 ### Linux
 - ~/.config/RIA/qdigidoc4.conf
+- /etc/xdg/RIA/qdigidoc4.conf – use for modifying the ** parameters
 
 ## Other paths
 
