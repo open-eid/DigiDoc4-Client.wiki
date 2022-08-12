@@ -36,8 +36,8 @@ and start application.
 
 ## Configuration parameters
 A detailed description of fallback paths and rules
-- http://doc.qt.io/qt-5/qsettings.html#platform-specific-notes
-- http://doc.qt.io/qt-5/qsettings.html#fallback-mechanism
+- http://doc.qt.io/qt-6/qsettings.html#platform-specific-notes
+- http://doc.qt.io/qt-6/qsettings.html#fallback-mechanism
 
 
 | Parameter        | Description
