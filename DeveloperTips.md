@@ -46,8 +46,6 @@ A detailed description of fallback paths and rules
 | showIntro        | Show introduction.<br> Possible values are: true and false.
 | DefaultDir       | Directory where the target file will be saved.<br> By default target file will be written to the same directory where the input file is located.
 | lastPath         | Last path used in file selection dialog.
-| tokenBackend     | Windows only: CNG, CAPI, PKCS11.
-| cdocwithddoc     | Use always ddoc container in cdoc documents.
 | LastCheck        | Date when the last checking for a newer version of the central configuration file was successfully made.
 | AccessCertUsage2022XX | Access cert usage counter in base64 format.
 | LDAP-PERSON-URL**| LDAP URL for person certificate search.
