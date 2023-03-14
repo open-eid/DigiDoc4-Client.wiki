@@ -60,8 +60,8 @@ A detailed description of fallback paths and rules
 | SmartIDSettings  | Remember Smart-ID settings.<br> Possible values are: true and false.
 | SmartID          | Personal code used for signing with Smart-ID.
 | SmartIDCountry   | Country used for signing with Smart-ID.<br> Possible values are: Estonia, Latvia and Lithuania.
-| SID-PROXY-URL**  | Smart-ID URL used when Relying Party UUID (RPUUID) is "null".
-| SID-SK-URL**     | Smart-ID URL used when Relying Party UUID (RPUUID) is not "null".
+| SIDV2-PROXY-URL**  | Smart-ID URL used when Relying Party UUID (RPUUID) is "null".
+| SIDV2-SK-URL**     | Smart-ID URL used when Relying Party UUID (RPUUID) is not "null".
 | SIDNAME          | Relying Party Name (RPNAME) sent to Smart-ID service.
 | SIDUUID          | Relying Party UUID (RPUUID) sent to Smart-ID service.
 | ShowPrintSummary | Show print summary option in the DigiDoc4 Client signature view.<br> Possible values are: true and false.
