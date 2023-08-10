@@ -47,7 +47,6 @@ A detailed description of fallback paths and rules
 | DefaultDir       | Directory where the target file will be saved.<br> By default target file will be written to the same directory where the input file is located.
 | lastPath         | Last path used in file selection dialog.
 | LastCheck        | Date when the last checking for a newer version of the central configuration file was successfully made.
-| AccessCertUsage2022XX | Access cert usage counter in base64 format.
 | LDAP-PERSON-URL**| LDAP URL for person certificate search.
 | LDAP-CORP-URL**  | LDAP URL for corporation certificate search.
 | MobileSettings   | Remember mobile-ID settings.<br> Possible values are: true and false.
