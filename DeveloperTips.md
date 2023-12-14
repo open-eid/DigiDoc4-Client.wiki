@@ -47,20 +47,20 @@ A detailed description of fallback paths and rules
 | DefaultDir       | Directory where the target file will be saved.<br> By default target file will be written to the same directory where the input file is located.
 | lastPath         | Last path used in file selection dialog.
 | LastCheck        | Date when the last checking for a newer version of the central configuration file was successfully made.
-| LDAP-PERSON-URL**| LDAP URL for person certificate search.
-| LDAP-CORP-URL**  | LDAP URL for corporation certificate search.
+| LDAP-PERSON-URL**| LDAP directory address for person certificate search.
+| LDAP-CORP-URL**  | LDAP directory address for corporation certificate search.
 | MobileSettings   | Remember mobile-ID settings.<br> Possible values are: true and false.
 | MobileCode       | Personal code used for signing with mobile-ID.
 | MobileNumber     | Phone number used for signing with mobile-ID.
-| MID-PROXY-URL**  | Mobile-ID URL used when Relying Party UUID (RPUUID) is "null".
-| MID-SK-URL**     | Mobile-ID URL used when Relying Party UUID (RPUUID) is not "null".
+| MID-PROXY-URL**  | Mobile-ID address used when Relying Party UUID (RPUUID) is "null".
+| MID-SK-URL**     | Mobile-ID address used when Relying Party UUID (RPUUID) is not "null".
 | MIDNAME          | Relying Party Name (RPNAME) sent to mobile-ID service.
 | MIDUUID          | Relying Party UUID (RPUUID) sent to mobile-ID service.
 | SmartIDSettings  | Remember Smart-ID settings.<br> Possible values are: true and false.
 | SmartID          | Personal code used for signing with Smart-ID.
 | SmartIDCountry   | Country used for signing with Smart-ID.<br> Possible values are: ee, lv and lt.
-| SIDV2-PROXY-URL**  | Smart-ID URL used when Relying Party UUID (RPUUID) is "null".
-| SIDV2-SK-URL**     | Smart-ID URL used when Relying Party UUID (RPUUID) is not "null".
+| SIDV2-PROXY-URL**  | Smart-ID address used when Relying Party UUID (RPUUID) is "null".
+| SIDV2-SK-URL**     | Smart-ID address used when Relying Party UUID (RPUUID) is not "null".
 | SIDNAME          | Relying Party Name (RPNAME) sent to Smart-ID service.
 | SIDUUID          | Relying Party UUID (RPUUID) sent to Smart-ID service.
 | ShowPrintSummary | Show print summary option in the DigiDoc4 Client signature view.<br> Possible values are: true and false.
@@ -70,9 +70,10 @@ A detailed description of fallback paths and rules
 | State            | State or province where the signature is created.
 | Zip              | Zip of the signature creation location.
 | Role             | Signer’s role(s).
-| SIVA-URL**       | Digital Signature Validation Service SiVa URL.
+| SIVA-URL**       | Digital Signature Validation Service SiVa address.
 | SIVA-CERT**      | Digital Signature Validation Service SiVa SSL certificate.
-| TSA-URL**        | Time-Stamping service URL.
+| TSA-URL**        | Timestamping service address.
+| TSA-CERT**        | Timestamping service SSL certificate.
 | pkcs12.disable*  | Specifies if the OCSP requests are signed or not. Possible values are:<br> true – OCSP requests are not signed;<br> false – OCSP requests are signed.
 | tsl.onlineDigest*| Enable online TSL digest verification
 | proxyConfig      | Possible values are:<br> 0 - No proxy;<br> 1 - Use system proxy settings;<br> 2 - Manual proxy configuration.
