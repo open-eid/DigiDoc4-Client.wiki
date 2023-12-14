@@ -58,7 +58,7 @@ A detailed description of fallback paths and rules
 | MIDUUID          | Relying Party UUID (RPUUID) sent to mobile-ID service.
 | SmartIDSettings  | Remember Smart-ID settings.<br> Possible values are: true and false.
 | SmartID          | Personal code used for signing with Smart-ID.
-| SmartIDCountry   | Country used for signing with Smart-ID.<br> Possible values are: Estonia, Latvia and Lithuania.
+| SmartIDCountry   | Country used for signing with Smart-ID.<br> Possible values are: ee, lv and lt.
 | SIDV2-PROXY-URL**  | Smart-ID URL used when Relying Party UUID (RPUUID) is "null".
 | SIDV2-SK-URL**     | Smart-ID URL used when Relying Party UUID (RPUUID) is not "null".
 | SIDNAME          | Relying Party Name (RPNAME) sent to Smart-ID service.
