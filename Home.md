@@ -1,4 +1,4 @@
-<img src="../blob/master/client/images/digidoc_128.png?raw=true" align="left" alt="Logo" width="48" height="48">
+<img src="/open-eid/DigiDoc4-Client/blob/master/client/images/digidoc_128.png?raw=true" align="left" alt="Logo" width="48" height="48">
 DigiDoc4 Client is a part of Estonian national ID-software developed by governmental institution - Estonian Information System Authority.
 
 DigiDoc4 Client is a program that can be used to sign digitally with ID-card, Mobile-ID and Smart-ID, check the validity of digital signatures, open and save documents inside the signature container, encrypt and decrypt files and review personal information stored on the ID-card. Digitally signed containers are files with .ddoc, .bdoc or .asice extensions, encrypted/decrypted files are with .cdoc extension.
