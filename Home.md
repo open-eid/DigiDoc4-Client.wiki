@@ -1,4 +1,4 @@
-<img src="https://github.com/open-eid/DigiDoc4-Client/blob/master/client/images/digidoc_48.png" align="left" alt="Logo">
+<img src="https://github.com/open-eid/DigiDoc4-Client/blob/master/client/images/digidoc_128.png" align="left" alt="Logo" width="48" height="48">
 
 DigiDoc4 Client is a part of Estonian national ID-software developed by governmental institution - Estonian Information System Authority.
 
