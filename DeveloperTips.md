@@ -1,34 +1,13 @@
 ## Building
 ### Building in sandboxed environment.
-Comment out lines  
-https://github.com/open-eid/DigiDoc4-Client/blob/master/client/CMakeLists.txt#L3-L12  
-Replace line  
-https://github.com/open-eid/DigiDoc4-Client/blob/master/client/CMakeLists.txt#L23   
-`	${CMAKE_CURRENT_BINARY_DIR}/TSL.qrc`  
-with   
-`	TSL.qrc`
+Download latest TSL files to qdigidoc4/client source folder
+- https://ec.europa.eu/tools/lotl/eu-lotl.xml -> eu-lotl.xml
+- https://sr.riik.ee/tsl/estonian-tsl.xml -> EE.xml
 
-Download latest TSL files to qdigidoc/client   
-https://ec.europa.eu/tools/lotl/eu-lotl.xml -> eu-lotl.xml   
-https://sr.riik.ee/tsl/estonian-tsl.xml -> EE.xml   
-and create file qdigidoc/client/TSL.qrc with content   
-`<RCC><qresource prefix="TSL"><file>eu-lotl.xml</file><file>EE.xml</file></qresource></RCC>`
-
-
-Comment out lines  
-https://github.com/open-eid/qt-common/blob/master/CMakeLists.txt#L51-L56  
-Replace line  
-https://github.com/open-eid/qt-common/blob/master/CMakeLists.txt#L57   
-`qt_add_resources(CONFIG_SOURCES ${CMAKE_CURRENT_BINARY_DIR}/config.qrc)`   
-with   
-`qt_add_resources(CONFIG_SOURCES config.qrc)`   
-
-Download latest Config files to qdigidoc/common
+Download latest Config files to qdigidoc4/common source folder
 - https://id.eesti.ee/config.json
 - https://id.eesti.ee/config.rsa
 - https://id.eesti.ee/config.pub
-
-
 
 ## Logging
 Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR (or $TMPDIR/ee.ria.qdigidoc4), Linux $TEMP)
