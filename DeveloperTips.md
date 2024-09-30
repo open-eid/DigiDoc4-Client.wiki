@@ -42,7 +42,7 @@ A detailed description of fallback paths and rules
 | SIDV2-SK-URL**     | Smart-ID address used when Relying Party UUID (RPUUID) is not "null".
 | SIDNAME          | Relying Party Name (RPNAME) sent to Smart-ID service.
 | SIDUUID          | Relying Party UUID (RPUUID) sent to Smart-ID service.
-| ShowPrintSummary | Show print summary option in the DigiDoc4 Client signature view.<br> Possible values are: true and false.
+| ShowPrintSummary | Show print summary option in the DigiDoc4 signature view.<br> Possible values are: true and false.
 | RoleAddressInfo  | Ask role and address info on signing.<br> Possible values are: true and false.
 | City             | City where the signature is created.
 | Country          | Country where the signature is created.
