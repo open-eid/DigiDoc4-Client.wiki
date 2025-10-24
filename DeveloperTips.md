@@ -86,4 +86,4 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
 ### macOS
 TSL cache, crypto certificate history 
-- ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Application Support/RIA/qdigidoc4/
+- ~/Library/Group Containers/group.ee.ria.qdigidoc4.tsl
