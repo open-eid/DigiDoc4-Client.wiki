@@ -6,8 +6,8 @@ Download latest TSL files to qdigidoc4/client source folder
 
 Download latest Config files to qdigidoc4/common source folder
 - https://id.eesti.ee/config.json
-- https://id.eesti.ee/config.rsa
-- https://id.eesti.ee/config.pub
+- https://id.eesti.ee/config.ecc
+- https://id.eesti.ee/config.ecpub
 
 ## Logging
 Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR (or $TMPDIR/ee.ria.qdigidoc4), Linux $TEMP)
