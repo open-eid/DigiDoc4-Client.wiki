@@ -1,20 +1,20 @@
 ## Building
-### Building in sandboxed environment.
-Download latest TSL files to qdigidoc4/client source folder
-- https://ec.europa.eu/tools/lotl/eu-lotl.xml -> eu-lotl.xml
-- https://sr.riik.ee/tsl/estonian-tsl.xml -> EE.xml
+### Building in a sandboxed environment
+Only needed when the build machine has no network access at configure time — normally `common/CMakeLists.txt` and `client/download_tsl.py` fetch these files automatically. (This is a network-sandboxed build environment, e.g. an isolated CI runner — unrelated to the macOS App Sandbox discussed later in this page.) In that case, download the latest TSL files to the `qdigidoc4/client` source folder manually:
+- https://ec.europa.eu/tools/lotl/eu-lotl.xml -> `eu-lotl.xml`
+- https://sr.riik.ee/tsl/estonian-tsl.xml -> `EE.xml`
 
-Download latest Config files to qdigidoc4/common source folder
+Download the latest config files to the `qdigidoc4/common` source folder:
 - https://id.eesti.ee/config.json
 - https://id.eesti.ee/config.ecc
 - https://id.eesti.ee/config.ecpub
 
 ## Logging
-Create qdigidoc4.log file in temp folder (WIN %TEMP%, macOS $TMPDIR (or $TMPDIR/ee.ria.qdigidoc4), Linux $TEMP)
-and start application.
+Create a `qdigidoc4.log` file in the temp folder (Windows `%TEMP%`, macOS `$TMPDIR` (or `$TMPDIR/ee.ria.qdigidoc4`), Linux `$TEMP`)
+and start the application.
 
 ## Configuration parameters
-A detailed description of fallback paths and rules
+These are the application's own QSettings/registry values, read via `Settings`/`Application::confValue` — separate from libdigidocpp's own XML configuration file (parameters marked with a single `*` below) and from the signed central configuration service (parameters marked with `**`). A detailed description of QSettings' fallback paths and rules:
 - http://doc.qt.io/qt-6/qsettings.html#platform-specific-notes
 - http://doc.qt.io/qt-6/qsettings.html#fallback-mechanism
 
@@ -62,6 +62,8 @@ A detailed description of fallback paths and rules
 | SIDUUID          | Relying Party UUID (RPUUID) sent to Smart-ID service.
 
 ### CDoc 2.0 key transfer server
+
+The Settings dialog's encryption page lists the CDOC2-CONF servers by name, plus a "manually specified" entry. Choosing a listed server just switches CDOC2-DEFAULT-KEYSERVER to its UUID and reads its GET/POST addresses from CDOC2-CONF (read-only). Choosing "manually specified" points CDOC2-DEFAULT-KEYSERVER at CDOC2-UUID (a random UUID generated once per install) and lets the user edit CDOC2-GET/CDOC2-POST and pin a certificate via CDOC2-GET-CERT/CDOC2-POST-CERT.
 
 | Parameter        | Description
 |------------------|------------
@@ -118,17 +120,17 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 ### Storage locations
 
 #### Windows
-- [HKEY_CURRENT_USER\Software\RIA\qdigidoc4]
-- [HKEY_LOCAL_MACHINE\Software\RIA\qdigidoc4] - use for modifying the ** parameters
+- `HKEY_CURRENT_USER\Software\RIA\qdigidoc4`
+- `HKEY_LOCAL_MACHINE\Software\RIA\qdigidoc4` - use for modifying the ** parameters
 
 #### macOS
-- Command to read/modify settings: defaults read ee.ria.qdigidoc4
-- ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Preferences/ee.ria.qdigidoc4.plist – use for signed package (App Store)
-- ~/Library/Preferences/ee.ria.qdigidoc4.plist – use for self build package and modifying the ** parameters
+- Command to read/modify settings: `defaults read ee.ria.qdigidoc4`
+- `~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Preferences/ee.ria.qdigidoc4.plist` – use for signed package (App Store)
+- `~/Library/Preferences/ee.ria.qdigidoc4.plist` – use for self build package and modifying the ** parameters
 
 #### Linux
-- ~/.config/RIA/qdigidoc4.conf
-- /etc/xdg/RIA/qdigidoc4.conf – use for modifying the ** parameters
+- `~/.config/RIA/qdigidoc4.conf`
+- `/etc/xdg/RIA/qdigidoc4.conf` – use for modifying the ** parameters
 
 ## Other paths
 
@@ -137,18 +139,18 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 Default location follows libdigidocpp's own resolution (see http://open-eid.github.io/libdigidocpp/manual.html#loading), except on macOS.
 
 #### macOS
-- ~/Library/Group Containers/group.ee.ria.qdigidoc4.tsl
+- `~/Library/Group Containers/group.ee.ria.qdigidoc4.tsl`
 
 The macOS build overrides the default and uses this app-group container instead, so it can be shared with the sandboxed DigiDocQL Quick Look extension, which also needs to read the TSL cache to validate a previewed container but does not get the main app's other entitlements.
 
 ### Crypto certificate history
 
 #### Windows
-- %APPDATA%\RIA\qdigidoccrypto\certhistory.xml
+- `%APPDATA%\RIA\qdigidoccrypto\certhistory.xml`
 
 #### macOS
-- ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Application Support/RIA/qdigidoc4/certhistory.xml – signed package (App Store or Developer ID)
-- ~/Library/Application Support/RIA/qdigidoc4/certhistory.xml – unsigned/non-sandboxed self build
+- `~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Application Support/RIA/qdigidoc4/certhistory.xml` – signed package (App Store or Developer ID)
+- `~/Library/Application Support/RIA/qdigidoc4/certhistory.xml` – unsigned/non-sandboxed self build
 
 #### Linux
-- ~/.local/share/RIA/qdigidoc4/certhistory.xml
+- `~/.local/share/RIA/qdigidoc4/certhistory.xml`
