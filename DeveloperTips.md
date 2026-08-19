@@ -54,7 +54,6 @@ A detailed description of fallback paths and rules
 | SIVA-CERT**      | Digital Signature Validation Service SiVa SSL certificate.
 | TSA-URL**        | Timestamping service address.
 | TSA-CERT**        | Timestamping service SSL certificate.
-| pkcs12.disable*  | Specifies if the OCSP requests are signed or not. Possible values are:<br> true – OCSP requests are not signed;<br> false – OCSP requests are signed.
 | tsl.onlineDigest*| Enable online TSL digest verification
 | proxyConfig      | Possible values are:<br> 0 - No proxy;<br> 1 - Use system proxy settings;<br> 2 - Manual proxy configuration.
 | proxy.host*      | Specifies the proxy hostname, e.g. proxy.example.net.
@@ -62,6 +61,20 @@ A detailed description of fallback paths and rules
 | proxy.user*      | Specifies the proxy username.
 | proxy.pass*      | Specifies the proxy password.
 | proxy.tunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy. If enabled, the library tries to download use the proxy tunnel also for the HTTPS session.
+
+### CDoc 2.0 key transfer server
+
+| Parameter        | Description
+|------------------|------------
+| CDOC2-DEFAULT**  | Offer CDoc 2.0 as the default encryption container format instead of CDoc 1.0.<br> Possible values are: true and false.
+| CDOC2-USE-KEYSERVER**| Use a CDoc 2.0 key transfer server for encryption.<br> Possible values are: true and false.
+| CDOC2-CONF**     | List of available CDoc 2.0 key transfer servers, keyed by UUID, each with a display name and its GET (fetch)/POST addresses.
+| CDOC2-DEFAULT-KEYSERVER**| UUID of the selected CDoc 2.0 key transfer server, either one from CDOC2-CONF or the locally generated CDOC2-UUID for a manually specified server.
+| CDOC2-UUID       | Locally generated UUID identifying a manually specified CDoc 2.0 key transfer server not listed in CDOC2-CONF.
+| CDOC2-GET        | GET (fetch) address of the manually specified CDoc 2.0 key transfer server. In builds without central configuration, this is the only key transfer server address.
+| CDOC2-GET-CERT   | Base64-encoded TLS certificate pinned for the manually specified key transfer server's GET address.
+| CDOC2-POST       | POST address of the manually specified CDoc 2.0 key transfer server. In builds without central configuration, this is the only key transfer server address.
+| CDOC2-POST-CERT  | Base64-encoded TLS certificate pinned for the manually specified key transfer server's POST address.
 
 \* The parameter can be edited in libdigidocpp configuration file. Default locations for Windows, macOS and Ubuntu can be found here: http://open-eid.github.io/libdigidocpp/manual.html#loading
 
