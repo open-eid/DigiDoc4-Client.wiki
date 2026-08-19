@@ -21,13 +21,14 @@ A detailed description of fallback paths and rules
 
 | Parameter        | Description
 |------------------|------------
-| language         | Application language.<br> Possible values are: et, en and ru.
+| Language         | Application language.<br> Possible values are: et and en.
 | showIntro        | Show introduction.<br> Possible values are: true and false.
 | DefaultDir       | Directory where the target file will be saved.<br> By default target file will be written to the same directory where the input file is located.
 | lastPath         | Last path used in file selection dialog.
 | LastCheck        | Date when the last checking for a newer version of the central configuration file was successfully made.
-| LDAP-PERSON-URL**| LDAP directory address for person certificate search.
+| LDAP-PERSON-URLS**| List of LDAP directory addresses for person certificate search.
 | LDAP-CORP-URL**  | LDAP directory address for corporation certificate search.
+| LDAP-CERTS**     | List of base64-encoded CA certificates used as the trust anchors for the LDAP-PERSON-URLS/LDAP-CORP-URL connections.
 | MobileSettings   | Remember mobile-ID settings.<br> Possible values are: true and false.
 | MobileCode       | Personal code used for signing with mobile-ID.
 | MobileNumber     | Phone number used for signing with mobile-ID.
@@ -84,6 +85,23 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
 ## Other paths
 
-### macOS
-TSL cache, crypto certificate history 
+### TSL cache
+
+Default location follows libdigidocpp's own resolution (see http://open-eid.github.io/libdigidocpp/manual.html#loading), except on macOS.
+
+#### macOS
 - ~/Library/Group Containers/group.ee.ria.qdigidoc4.tsl
+
+The macOS build overrides the default and uses this app-group container instead, so it can be shared with the sandboxed DigiDocQL Quick Look extension, which also needs to read the TSL cache to validate a previewed container but does not get the main app's other entitlements.
+
+### Crypto certificate history
+
+#### Windows
+- %APPDATA%\RIA\qdigidoccrypto\certhistory.xml
+
+#### macOS
+- ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Application Support/RIA/qdigidoc4/certhistory.xml – signed package (App Store or Developer ID)
+- ~/Library/Application Support/RIA/qdigidoc4/certhistory.xml – unsigned/non-sandboxed self build
+
+#### Linux
+- ~/.local/share/RIA/qdigidoc4/certhistory.xml
