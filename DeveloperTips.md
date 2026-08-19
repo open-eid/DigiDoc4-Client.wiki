@@ -19,6 +19,8 @@ A detailed description of fallback paths and rules
 - http://doc.qt.io/qt-6/qsettings.html#fallback-mechanism
 
 
+### General
+
 | Parameter        | Description
 |------------------|------------
 | Language         | Application language.<br> Possible values are: et and en.
@@ -26,9 +28,19 @@ A detailed description of fallback paths and rules
 | DefaultDir       | Directory where the target file will be saved.<br> By default target file will be written to the same directory where the input file is located.
 | lastPath         | Last path used in file selection dialog.
 | LastCheck        | Date when the last checking for a newer version of the central configuration file was successfully made.
+
+### LDAP recipient search
+
+| Parameter        | Description
+|------------------|------------
 | LDAP-PERSON-URLS**| List of LDAP directory addresses for person certificate search.
 | LDAP-CORP-URL**  | LDAP directory address for corporation certificate search.
 | LDAP-CERTS**     | List of base64-encoded CA certificates used as the trust anchors for the LDAP-PERSON-URLS/LDAP-CORP-URL connections.
+
+### Mobile-ID
+
+| Parameter        | Description
+|------------------|------------
 | MobileSettings   | Remember mobile-ID settings.<br> Possible values are: true and false.
 | MobileCode       | Personal code used for signing with mobile-ID.
 | MobileNumber     | Phone number used for signing with mobile-ID.
@@ -36,6 +48,11 @@ A detailed description of fallback paths and rules
 | MID-SK-URL**     | Mobile-ID address used when Relying Party UUID (RPUUID) is not "null".
 | MIDNAME          | Relying Party Name (RPNAME) sent to mobile-ID service.
 | MIDUUID          | Relying Party UUID (RPUUID) sent to mobile-ID service.
+
+### Smart-ID
+
+| Parameter        | Description
+|------------------|------------
 | SmartIDSettings  | Remember Smart-ID settings.<br> Possible values are: true and false.
 | SmartID          | Personal code used for signing with Smart-ID.
 | SmartIDCountry   | Country used for signing with Smart-ID.<br> Possible values are: ee, lv and lt.
@@ -43,24 +60,6 @@ A detailed description of fallback paths and rules
 | SIDV2-SK-URL**     | Smart-ID address used when Relying Party UUID (RPUUID) is not "null".
 | SIDNAME          | Relying Party Name (RPNAME) sent to Smart-ID service.
 | SIDUUID          | Relying Party UUID (RPUUID) sent to Smart-ID service.
-| ShowPrintSummary | Show print summary option in the DigiDoc4 signature view.<br> Possible values are: true and false.
-| RoleAddressInfo  | Ask role and address info on signing.<br> Possible values are: true and false.
-| City             | City where the signature is created.
-| Country          | Country where the signature is created.
-| State            | State or province where the signature is created.
-| Zip              | Zip of the signature creation location.
-| Role             | Signer’s role(s).
-| SIVA-URL**       | Digital Signature Validation Service SiVa address.
-| SIVA-CERT**      | Digital Signature Validation Service SiVa SSL certificate.
-| TSA-URL**        | Timestamping service address.
-| TSA-CERT**        | Timestamping service SSL certificate.
-| tsl.onlineDigest*| Enable online TSL digest verification
-| proxyConfig      | Possible values are:<br> 0 - No proxy;<br> 1 - Use system proxy settings;<br> 2 - Manual proxy configuration.
-| proxy.host*      | Specifies the proxy hostname, e.g. proxy.example.net.
-| proxy.port*      | Specifies the proxy port, e.g. 8080.
-| proxy.user*      | Specifies the proxy username.
-| proxy.pass*      | Specifies the proxy password.
-| proxy.tunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy. If enabled, the library tries to download use the proxy tunnel also for the HTTPS session.
 
 ### CDoc 2.0 key transfer server
 
@@ -76,6 +75,39 @@ A detailed description of fallback paths and rules
 | CDOC2-POST       | POST address of the manually specified CDoc 2.0 key transfer server. In builds without central configuration, this is the only key transfer server address.
 | CDOC2-POST-CERT  | Base64-encoded TLS certificate pinned for the manually specified key transfer server's POST address.
 
+### Signing
+
+| Parameter        | Description
+|------------------|------------
+| RoleAddressInfo  | Ask role and address info on signing.<br> Possible values are: true and false.
+| City             | City where the signature is created.
+| Country          | Country where the signature is created.
+| State            | State or province where the signature is created.
+| Zip              | Zip of the signature creation location.
+| Role             | Signer’s role(s).
+
+### Validation and timestamping services
+
+| Parameter        | Description
+|------------------|------------
+| ShowPrintSummary | Show the button to print the container's Validity Confirmation Sheet.<br> Possible values are: true and false.
+| SIVA-URL**       | Digital Signature Validation Service SiVa address.
+| SIVA-CERT**      | Digital Signature Validation Service SiVa SSL certificate.
+| TSA-URL**        | Timestamping service address.
+| TSA-CERT**        | Timestamping service SSL certificate.
+| tsl.onlineDigest*| Enable online TSL digest verification
+
+### Proxy
+
+| Parameter        | Description
+|------------------|------------
+| proxyConfig      | Possible values are:<br> 0 - No proxy;<br> 1 - Use system proxy settings;<br> 2 - Manual proxy configuration.
+| proxy.host*      | Specifies the proxy hostname, e.g. proxy.example.net.
+| proxy.port*      | Specifies the proxy port, e.g. 8080.
+| proxy.user*      | Specifies the proxy username.
+| proxy.pass*      | Specifies the proxy password.
+| proxy.tunnelSSL* | May be used to enable downloading TSL-s in case of HTTPS connections and proxy. If enabled, the library tries to download use the proxy tunnel also for the HTTPS session.
+
 \* The parameter can be edited in libdigidocpp configuration file. Default locations for Windows, macOS and Ubuntu can be found here: http://open-eid.github.io/libdigidocpp/manual.html#loading
 
 See also libdigidocpp configuration
@@ -83,16 +115,18 @@ http://open-eid.github.io/libdigidocpp/manual.html#parameters
 
 ** The parameters in central configuration service [id.eesti.ee/config.json](https://id.eesti.ee/config.json) shall be modified in the machine based area.
 
-### Windows
+### Storage locations
+
+#### Windows
 - [HKEY_CURRENT_USER\Software\RIA\qdigidoc4]
 - [HKEY_LOCAL_MACHINE\Software\RIA\qdigidoc4] - use for modifying the ** parameters
 
-### macOS
+#### macOS
 - Command to read/modify settings: defaults read ee.ria.qdigidoc4
 - ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Preferences/ee.ria.qdigidoc4.plist – use for signed package (App Store)
 - ~/Library/Preferences/ee.ria.qdigidoc4.plist – use for self build package and modifying the ** parameters
 
-### Linux
+#### Linux
 - ~/.config/RIA/qdigidoc4.conf
 - /etc/xdg/RIA/qdigidoc4.conf – use for modifying the ** parameters
 
